@@ -39,7 +39,7 @@ class StdSchema(ma.Schema):
         fields = ('id', 'create_t', 'update_t')
 ```
 
-## 2-2. Plan Demand 정보 수정하기
+## 2-2. Plan Demand 수정하기
 | 요청 변수명 | 타입 | 필수 여부 | 기본값 | 설명|
 |:--:   |:--:    |:--:    |:--   |:-- |
 |  id  |  String |  Y  |    |  요청정보 아이디  |
@@ -56,7 +56,7 @@ class PlanDMSchema(ma.Schema):
         fields = ('id', 'prod_id','cst_id', 'due_d', 'qty')
 ```
 
-## 2-2. Plan EQP 정보 수정하기
+## 2-2. Plan EQP 수정하기
 | 요청 변수명 | 타입 | 필수 여부 | 기본값 | 설명|
 |:--:   |:--:    |:--:    |:--   |:-- |
 |  lot_id| String |  Y  |    |  재공품 아이디, std_lot 참조 |
@@ -74,7 +74,26 @@ class PlanDMSchema(ma.Schema):
 ###Plan EQP 스키마
 ```python
 class PlanEQPSchema(ma.Schema):
+   class Meta:
+      fields = ('lot_id', 'state_id', 'start_t', 'end_t', 'prod_id', 'lot_size', 'line_eqp_id')
+```
+
+
+## 2-2. View result 값 정보 조회하기
+| 요청 변수명 | 타입 | 필수 여부 | 기본값 | 설명|
+|:--:   |:--:    |:--:    |:--   |:-- |
+|  line_eqp_id|  Integer |  Y  |    |  line과 eqp 정보를 함께 가지는 아이디  |
+|  line_id|  String |  Y  |    |  라인 정보, std_line 참조  |
+|  eqp_id|  String |  Y  |    |  설비 정보, std_eqp 참조  |
+|  t_day|  Datetime|  Y  |   | 해당 날짜 |
+|  setup|  Float|  Y  |    | |
+|  busy|  Float|  Y  |    |  |
+|  idle|  Float|  Y  |    |  |
+|  pm |  Float|  Y  |    | |
+|  down|  Float|  Y  |    |   |
+
+```python
+class ResEQPSchema(ma.Schema):
     class Meta:
-        fields = ('lot_id', 'state_id', 'start_t', 'end_t', 'prod_id', 'lot_size', 'line_eqp_id')
- 
+        fields = ('line_eqp_id', 't_day', 'setup','busy','idle','pm','down')
 ```
