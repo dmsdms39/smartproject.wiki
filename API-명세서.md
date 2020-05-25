@@ -86,11 +86,11 @@ class PlanEQPSchema(ma.Schema):
 |  line_id|  String |  Y  |    |  라인 정보, std_line 참조  |
 |  eqp_id|  String |  Y  |    |  설비 정보, std_eqp 참조  |
 |  t_day|  Datetime|  Y  |   | 해당 날짜 |
-|  setup|  Float|  Y  |    | |
-|  busy|  Float|  Y  |    |  |
-|  idle|  Float|  Y  |    |  |
-|  pm |  Float|  Y  |    | |
-|  down|  Float|  Y  |    |   |
+|  setup|  Float|  Y  |  '-'  | |
+|  busy|  Float|  Y  |  '-'  |  |
+|  idle|  Float|  Y  |  '-'  |  |
+|  pm |  Float|  Y  |  0  | |
+|  down|  Float|  Y  |  0  |   |
 
 ```python
 class ResEQPSchema(ma.Schema):
