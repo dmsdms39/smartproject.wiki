@@ -16,7 +16,7 @@
 # 2. 요청변수
 ## 2-1. Standard ID 정보 추가, 수정
 | 요청 변수명 | 타입 | 필수 여부	 | 기본값 | 설명|
-|:--:   |:--:    |:--:    |:--   |:-- |
+|:--:   |:--:    |:--:    |:--:   |:-- |
 |  cst_id  |  String |  Y  |    |  고객 아이디, Demand Plan의 부모 데이터  |
 |  prod_id |  String |  Y  |    |  제품 정보, Demand Plan의 부모 데이터  |
 |  lot_id |  String |  Y  |    |  재공품 아이디, EQP Plan의 부모 데이터  |
@@ -41,7 +41,7 @@ class StdSchema(ma.Schema):
 
 ## 2-2. Plan Demand 수정하기
 | 요청 변수명 | 타입 | 필수 여부 | 기본값 | 설명|
-|:--:   |:--:    |:--:    |:--   |:-- |
+|:--:   |:--:    |:--:    |:--:   |:-- |
 |  id  |  String |  Y  |    |  요청정보 아이디  |
 |  prod_id |  String |  Y  |    |  제품 아이디, std_prod 참조 |
 |  cst_id |  String |  Y  |    |  고객 아이디, std_cst 참조  |
@@ -58,7 +58,7 @@ class PlanDMSchema(ma.Schema):
 
 ## 2-2. Plan EQP 수정하기
 | 요청 변수명 | 타입 | 필수 여부 | 기본값 | 설명|
-|:--:   |:--:    |:--:    |:--   |:-- |
+|:--:   |:--:    |:--:    |:--:   |:-- |
 |  lot_id| String |  Y  |    |  재공품 아이디, std_lot 참조 |
 |  state_id|  String |  Y  |    |  기기 상태  |
 |  start_t|  Datetime |  Y  |  'Not Determined'  |  state 시작 시간 |
@@ -81,7 +81,7 @@ class PlanEQPSchema(ma.Schema):
 
 ## 2-2. View result 값 정보 조회하기
 | 요청 변수명 | 타입 | 필수 여부 | 기본값 | 설명|
-|:--:   |:--:    |:--:    |:--   |:-- |
+|:--:   |:--:    |:--:    |:--:   |:-- |
 |  line_eqp_id|  Integer |  Y  |    |  line과 eqp 정보를 함께 가지는 아이디  |
 |  line_id|  String |  Y  |    |  라인 정보, std_line 참조  |
 |  eqp_id|  String |  Y  |    |  설비 정보, std_eqp 참조  |
