@@ -79,7 +79,7 @@ class PlanEQPSchema(ma.Schema):
 ```
 
 
-## 2-2. View result 값 정보 조회하기
+## 2-2. View result 정보 조회하기
 | 요청 변수명 | 타입 | 필수 여부 | 기본값 | 설명|
 |:--:   |:--:    |:--:    |:--:   |:-- |
 |  line_eqp_id|  Integer |  Y  |    |  line과 eqp 정보를 함께 가지는 아이디  |
