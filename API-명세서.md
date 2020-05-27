@@ -39,7 +39,7 @@ class StdSchema(ma.Schema):
         fields = ('id', 'create_t', 'update_t')
 ```
 
-## 2-2. Plan Demand 수정하기
+## 2-2. Demand Plan 수정하기
 | 요청 변수명 | 타입 | 필수 여부 | 기본값 | 설명|
 |:--:   |:--:    |:--:    |:--:   |:-- |
 |  id  |  String |  Y  |    |  요청정보 아이디  |
@@ -49,14 +49,14 @@ class StdSchema(ma.Schema):
 |  qty |  Integer |  Y  |  'Not Determined'  |  요청 갯수  |
 
 
-###Plan Demand 스키마
+###Demand Plan 스키마
 ```python
 class PlanDMSchema(ma.Schema):
     class Meta:
         fields = ('id', 'prod_id','cst_id', 'due_d', 'qty')
 ```
 
-## 2-2. Plan EQP 수정하기
+## 2-3. EQP Plan 수정하기
 | 요청 변수명 | 타입 | 필수 여부 | 기본값 | 설명|
 |:--:   |:--:    |:--:    |:--:   |:-- |
 |  lot_id| String |  Y  |    |  재공품 아이디, std_lot 참조 |
@@ -71,29 +71,29 @@ class PlanDMSchema(ma.Schema):
 
 
 
-###Plan EQP 스키마
+###EQP Plan 스키마
 ```python
 class PlanEQPSchema(ma.Schema):
    class Meta:
       fields = ('lot_id', 'state_id', 'start_t', 'end_t', 'prod_id', 'lot_size', 'line_eqp_id')
 ```
 
-
-## 2-2. View result 정보 조회하기
+## 2-4. View result 정보 조회하기
 | 요청 변수명 | 타입 | 필수 여부 | 기본값 | 설명|
 |:--:   |:--:    |:--:    |:--:   |:-- |
-|  line_eqp_id|  Integer |  Y  |    |  line과 eqp 정보를 함께 가지는 아이디  |
-|  line_id|  String |  Y  |    |  라인 정보, std_line 참조  |
-|  eqp_id|  String |  Y  |    |  설비 정보, std_eqp 참조  |
+|  line_eqp_id|  Integer |  Y  |    |  line과 eqp 정보를 함께 가지는 아이디 |
+|  line_id|  String |  Y  |    |  라인 정보, std_line 참조 |
+|  eqp_id|  String |  Y  |    |  설비 정보, std_eqp 참조 |
 |  t_day|  Datetime|  Y  |   | 해당 날짜 |
-|  setup|  Float|  Y  |  '-'  | |
-|  busy|  Float|  Y  |  '-'  |  |
-|  idle|  Float|  Y  |  '-'  |  |
-|  pm |  Float|  Y  |  0  | |
-|  down|  Float|  Y  |  0  |   |
+|  setup|  Float|  N  |  '-'  | 설비 준비 시간 비율  |
+|  busy|  Float|  N  |  '-'  | 해당 제품 작업 시간 비율 |
+|  idle|  Float|  N  |  '-'  | 작업 대기 시간 비율 |
+|  pm |  Float|  N  |  0  | 설비 유지보수 시간 비율 |
+|  down|  Float|  N  |  0  |  사용 불가 시간 비율 |
 
 ```python
 class ResEQPSchema(ma.Schema):
     class Meta:
         fields = ('line_eqp_id', 't_day', 'setup','busy','idle','pm','down')
 ```
+
